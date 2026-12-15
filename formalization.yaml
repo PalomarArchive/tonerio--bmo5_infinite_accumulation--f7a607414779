@@ -1,0 +1,187 @@
+version: "v0.4"
+
+project:
+  name: "Infinite accumulation and non-coalescence for the BMO5 return map"
+  description: >-
+    Every infinite return trajectory has infinitely many normalized accumulation
+    points, both as subsequential limits and as accumulation points of the set
+    of distinct values. Level increments cannot be eventually periodic. A bounded
+    correction constructed from the actual increments gives an exact recurrence;
+    the obstruction to periodicity uses three predecessors modulo three, with no
+    enumeration bound. Actual fatal preimages occur in every open size interval
+    with arbitrary joint residues of level and distance, on a progression of levels.
+    If every member of a set has a successor in the set, local residue charts
+    away from finitely many cuts force the set to be empty.
+    The three literal six-state tables have pairwise
+    disjoint normalized blank orbits at independent times. Avoiding F0 is related
+    to existence of infinite returns by equivalences, not by deciding either side.
+  authors: [tonerio]
+  responsible_maintainers: [tonerio]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.DS, math.NT, cs.FL]
+  msc2020: [37B10, 37P35, 11B37, 68Q04]
+
+sources:
+  - title: "Infinite accumulation and non-coalescence for the BMO5 return map"
+    type: original-proof
+    authors: [tonerio]
+    location: "README.md, Solution.lean and BMO5/"
+    relationship: other
+    note: >-
+      This project presents a proof combining infinite accumulation and
+      aperiodicity with fatal progressions, the local chart obstruction
+      and all-time separation of the three runs. The sources below credit
+      the machine family, return formula, reductions and swap identity.
+      Bounded literature check on 15 December 2026: the wiki revision below,
+      the cited repository snapshots and pull requests, GitHub issues for
+      BMO5 with periodic or accumulation and the explorer's samemap comparison,
+      arXiv for Busy Beaver with BMO5, accumulation points or periodic itinerary,
+      and OpenAlex for Busy Beaver with BMO5. The search was limited to
+      those sources and queries. Novelty is unknown. No priority is claimed.
+    license: Apache-2.0
+    author_endorsement: participated
+  - title: "bbchallenge wiki: BMO5, 1RB0LD_1LC0RA_1RA1LB_1LA1LE_1RF0LC_---0RE"
+    type: wiki
+    id: "https://wiki.bbchallenge.org/w/index.php?oldid=8415"
+    authors: ["bbchallenge wiki contributors"]
+    contributors:
+      - name: mxdys
+        role: "Discovery reported on the wiki and original block analysis"
+      - name: dyuan01
+        role: "Normalization of the block rules"
+      - name: Andrew Ducharme
+        role: "Long representative-map simulation reported on the wiki"
+    location: "Revision 8415, three starts and the analyses by mxdys and dyuan01"
+    relationship: background
+    note: >-
+      Source of the family and its block description. Its simulation unit
+      is not the return step used here. No simulation is a proof premise.
+    license: CC-BY-4.0
+    author_endorsement: not-contacted
+  - title: "busy-beaver-explorer: Three holdouts iterate one function (samemap.py)"
+    type: software
+    authors: [fractal-geometry-explorer]
+    id: "https://github.com/fractal-geometry-explorer/busy-beaver-explorer/blob/ae69d7a8e4a73891137e777f678d8f76f93c2da2/tools/number-theory/samemap.py"
+    location: "tools/number-theory/samemap.py; pull request 338; the three holdout READMEs"
+    relationship: background
+    note: >-
+      Common closed form and fatal thresholds, unshifted comparison seeds 4, 10, 1
+      and a finite 20000-term orbit comparison. The holdout READMEs identify
+      50372, 167198 and 87254, report earlier reductions and a separate finite
+      configuration comparison. The result here compares arbitrary independent
+      times. The earlier sweeps and closed forms inform the choice of sections.
+    author_endorsement: not-contacted
+  - title: "Doubling-map trio: no congruence of any modulus traps the map"
+    type: software
+    authors: [fractal-geometry-explorer]
+    id: "https://github.com/fractal-geometry-explorer/busy-beaver-explorer/pull/538"
+    location: "CongAll.lean and trapsize.py; see also pull requests 422, 602 and 769"
+    relationship: background
+    note: >-
+      Prior all-moduli obstruction and finite size-cell experiments. The
+      adjacent interchange and the relation between shifts at consecutive
+      levels are credited to this work. Here they are used with ternary
+      lifting and actual domain bounds to construct genuine finite paths.
+      The other cited work covers earlier congruence, residue-phase and
+      tame-invariant results, not assumed as hypotheses here.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/ccz181078/busycoq/blob/BB6/verify/1RB0LD_1LC0RA_1RA1LB_1LA1LE_1RF0LC_---0RE.v"
+    relationship: independent
+    note: "Rocq block rules for the machine discussed on the bbchallenge wiki."
+  - id: "https://github.com/fractal-geometry-explorer/busy-beaver-explorer/tree/ae69d7a8e4a73891137e777f678d8f76f93c2da2/holdouts"
+    relationship: other
+    note: >-
+      Prior Lean reductions include Iff.lean and Closed.lean for 50372,
+      Rules.lean and Orbit.lean for 167198 and Closed.lean for 87254.
+      The present proof uses its own common zipper,
+      observations, clocks, state permutations, reflection and tape semantics.
+  - id: "https://github.com/google-deepmind/cryptids/blob/b4d84c3c5a9561a5b5eaac611262014a367e8446/BusyBeaver/BB6/Accelerations/FixedArityReduction/README.md#L85-L121"
+    relationship: independent
+    note: >-
+      The table links independent fixed-arity reductions for 50372, 167198
+      and 87254 at lines 85, 100 and 121 respectively. The same document
+      describes the single-counter contraction for 87254 at line 878.
+      This project imports no external machine theorem.
+
+status:
+  scope: >-
+    Dynamical statements for arbitrary infinite returns, a finite-block
+    impossibility, dense fatal paths, the specified chart barrier and
+    all-time separation. The equivalences for the literal machines use an
+    absorbing F0 retaining its tape. No existence of an infinite trajectory,
+    blank-tape halting or non-halting, or value of BB(6) is claimed. Proof
+    counts exclude the seven required statement placeholders in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: BMO5.infinite_accumulation
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: BMO5.aperiodic
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: BMO5.no_periodic_shadow
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: BMO5.fatal_progressions
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: BMO5.noChartTrap
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: BMO5.counter_separation
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext]
+    - declaration: BMO5.blank_dynamics
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["gpt-6.3-astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Human-directed AI assistance in developing and integrating the proof,
+        formalizing the natural-number arithmetic and machine sweeps,
+        constructing the real correction and compactness argument, and checking
+        the chart and literal-table interfaces in Lean 4.36.0 and Mathlib.
+    - method: agent
+      models: ["gpt-6.3-astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Source comparison, Lean elaboration and replay, axiom auditing, negative
+        controls, documentation and local metadata checks. A custom elaborator
+        constructs natural-number proofs from equality and inequality lemmas.
+  notes: >-
+    The human-directed project also lists gemini-4-carbon in its broader
+    automation context; no individual proof step is attributed to it here.
+    No external computation is a proof premise.
+
+review:
+  status: self-assessed
+  reviewers: []
+  notes: >-
+    Local build, axiom audit, leanchecker, Comparator with multiple kernels
+    and type-correct negative controls. Local Comparator replay used trusted
+    sources without sandbox isolation. No independent human review, hosted
+    verification or source-author endorsement is implied.

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BMO5.infinite_accumulation",
+    "BMO5.aperiodic",
+    "BMO5.no_periodic_shadow",
+    "BMO5.fatal_progressions",
+    "BMO5.noChartTrap",
+    "BMO5.counter_separation",
+    "BMO5.blank_dynamics"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
